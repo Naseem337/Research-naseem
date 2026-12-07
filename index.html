@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Research by Naseem Ashraf: AI-powered e-governance, OCR-based document extraction, and browser-level form autofill." />
+  <title>Naseem Ashraf | Research</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top">NA</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#results">Results</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#presented">Presented</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+      <p class="eyebrow">Computer Science Research</p>
+      <h1>Naseem Ashraf</h1>
+      <p class="lede">
+        Researcher in the Department of Computer Science and Engineering at LBS College of Engineering, Kasaragod, India.
+        My work focuses on AI-assisted document understanding and citizen-facing digital governance.
+      </p>
+      <div class="tags" aria-label="Research areas">
+        <span>E-governance</span>
+        <span>OCR and document understanding</span>
+        <span>Multimodal LLMs</span>
+        <span>Browser extensions</span>
+        <span>Form automation</span>
+      </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="naseem-portrait.jpg" alt="Naseem Ashraf working at a laptop in an office" width="1000" height="1333" />
+      </figure>
+    </section>
+
+    <section id="research" class="section">
+      <h2>Current Research</h2>
+      <article class="paper">
+        <p class="paper-meta">Conference paper &middot; ICACA 2026</p>
+        <h3>EaseDo: An AI-Powered E-Governance Platform with Dual-Path OCR Extraction, Automated Expiry Scheduling, and Browser-Level Form Autofill</h3>
+        <p class="authors">
+          Abin N R, <strong>Naseem Ashraf</strong>, Shamil Cherukattuparambil, Jithin P,
+          Dr. Rahul C (Associate Professor), Prof. Rasna P (Assistant Professor)
+        </p>
+        <p>
+          Indian citizens often re-enter the same personal details on several government portals and track renewal
+          deadlines by hand. EaseDo is a platform that addresses both problems. It combines a document vault, an
+          extraction pipeline, a deadline scheduler, and a browser extension that fills government forms.
+        </p>
+
+        <h4>Main contributions</h4>
+        <ul class="plain-list">
+          <li>A React and Supabase web application with a document vault, service catalogue, and notification feed.</li>
+          <li>A dual-path extraction pipeline. Gemini Vision reads document images directly, and Tesseract.js with a Gemini text pass serves as the fallback. Both emit structured JSON.</li>
+          <li>A background expiry scheduler that checks certificate validity daily and issues renewal alerts.</li>
+          <li>A Chrome Manifest V3 extension that links to a user account through short-lived six-digit PINs and fills detected government forms.</li>
+          <li>A conversational assistant that lets citizens query their own records in natural language.</li>
+        </ul>
+
+        <div class="paper-links">
+          <a class="btn" href="easedo-paper.docx" download>Download the paper (.docx)</a>
+        </div>
+      </article>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Problem</h4>
+          <p>Citizens re-enter identical details across portals, and no single tool watches certificate expiry dates across document types.</p>
+        </div>
+        <div class="card">
+          <h4>Approach</h4>
+          <p>Vision-language extraction first, with a zero-cost OCR fallback, then structured storage, scheduling, and autofill.</p>
+        </div>
+        <div class="card">
+          <h4>Scope</h4>
+          <p>Five document categories: Aadhaar, PAN, income, caste, and residence certificates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <h2>Results</h2>
+      <p class="section-intro">
+        Evaluation covered 30 scanned documents across five categories, a set of three government form mockups,
+        and a 15-participant user comparison.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value">92%</span>
+          <span class="stat-label">Average field accuracy, Gemini Vision</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">80%</span>
+          <span class="stat-label">Average field accuracy, Tesseract + AI fallback</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">87%</span>
+          <span class="stat-label">Autofill coverage on test forms</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">~70%</span>
+          <span class="stat-label">Reduction in form completion time</span>
+        </div>
+      </div>
+
+      <h3 class="sub">Extraction accuracy by document type</h3>
+      <p class="chart-note">Average field-level accuracy (%) for each pathway.</p>
+      <div class="chart" role="img" aria-label="Bar chart comparing Gemini Vision and Tesseract plus AI fallback accuracy by document type">
+        <div class="chart-row">
+          <span class="chart-label">Aadhaar</span>
+          <div class="bars">
+            <div class="bar vision" style="width:94%"><span>94</span></div>
+            <div class="bar fallback" style="width:80%"><span>80</span></div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">PAN</span>
+          <div class="bars">
+            <div class="bar vision" style="width:96%"><span>96</span></div>
+            <div class="bar fallback" style="width:84%"><span>84</span></div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Income</span>
+          <div class="bars">
+            <div class="bar vision" style="width:91%"><span>91</span></div>
+            <div class="bar fallback" style="width:78%"><span>78</span></div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Caste</span>
+          <div class="bars">
+            <div class="bar vision" style="width:89%"><span>89</span></div>
+            <div class="bar fallback" style="width:73%"><span>73</span></div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Residence</span>
+          <div class="bars">
+            <div class="bar vision" style="width:91%"><span>91</span></div>
+            <div class="bar fallback" style="width:76%"><span>76</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="swatch vision"></i>Gemini Vision</span>
+          <span><i class="swatch fallback"></i>Tesseract + AI fallback</span>
+        </div>
+      </div>
+
+      <div class="findings">
+        <h3 class="sub">Key findings</h3>
+        <ul class="plain-list">
+          <li>The vision pathway beat the Tesseract-then-AI route by about 13 percentage points on average. The paper attributes this to better handling of layout, column headers, and tables.</li>
+          <li>The expiry scheduler produced zero false positives and zero missed alerts across a range of dates from 30 days before to 30 days after expiry.</li>
+          <li>Autofill succeeded on 85.7% to 88.9% of fields across three form mockups. Most misses were dynamically loaded dropdowns.</li>
+          <li>Mean latency was 2.1 s for Gemini Vision extraction, 3.2 s for in-browser Tesseract OCR, and 0.4 s for an autofill pass.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <h2>System Architecture</h2>
+      <p class="section-intro">
+        EaseDo is organised in five layers: presentation, application logic, AI and OCR pipeline, data, and browser extension.
+      </p>
+      <div class="layers">
+        <div class="layer"><h4>Presentation</h4><p>React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router.</p></div>
+        <div class="layer"><h4>Application logic</h4><p>Supabase Auth, TanStack React Query, a daily expiry scheduler, and a type-specific data mapper.</p></div>
+        <div class="layer"><h4>AI and OCR</h4><p>Gemini 2.5 Flash Vision, Tesseract.js, Gemini text analysis, and a regex safety net.</p></div>
+        <div class="layer"><h4>Data</h4><p>PostgreSQL on Supabase with Row-Level Security and Supabase Storage for document images.</p></div>
+        <div class="layer"><h4>Browser extension</h4><p>Chrome Manifest V3 with a popup, background service worker, and content script.</p></div>
+      </div>
+    </section>
+
+    <section id="limitations" class="section">
+      <h2>Limitations and Future Work</h2>
+      <div class="two-col">
+        <div>
+          <h3 class="sub">Current limitations</h3>
+          <ul class="plain-list">
+            <li>Character recognition handles English only. Malayalam, Hindi, and Tamil need additional Tesseract language packs.</li>
+            <li>Some government portals use AJAX dropdowns or multi-step wizards that need retry logic.</li>
+            <li>The AI API keys are held client-side. A server-side proxy would be safer.</li>
+            <li>Both the AI pathways and the data layer need an internet connection.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Planned directions</h3>
+          <ul class="plain-list">
+            <li>Regional-language OCR for Indian scripts.</li>
+            <li>On-device models to improve privacy and cut latency.</li>
+            <li>A mobile companion app for camera-based capture.</li>
+            <li>Direct integration with the national DigiLocker platform.</li>
+            <li>Processing all pages of multi-page PDFs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="presented" class="section">
+      <h2>Presented At</h2>
+      <div class="event">
+        <p class="event-title">International Conference on Advancements in Computer Applications (ICACA 2026)</p>
+        <p>Federal Institute of Science and Technology (FISAT), Ernakulam, Kerala &middot; 22&ndash;23 April 2026</p>
+        <p>Presented the paper on EaseDo.</p>
+        <div class="paper-links">
+          <a class="btn btn-outline" href="icaca2026-certificate.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>
+        I am open to discussions on research collaboration, digital governance, and applied document AI.
+      </p>
+      <p><a class="mail" href="mailto:naseemashraf505@gmail.com">naseemashraf505@gmail.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Naseem Ashraf &middot; Department of Computer Science and Engineering, LBS College of Engineering, Kasaragod</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
